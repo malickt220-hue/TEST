@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075B56">
+
+    <title>Espace Enquêteur | SNAPE AQUA AFRICA</title>
+
+   <link rel="stylesheet" href="enqueteur-design.css">
+<link rel="stylesheet" href="enqueteur.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+ <!-- MENU LATERAL COMMUN -->
+<div id="menuEnqueteurContainer"></div>
+
+    <!-- VOILE MOBILE -->
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay">
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- BARRE SUPERIEURE -->
+<div id="topbarEnqueteurContainer"></div>
+
+        <!-- ACCUEIL -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    SNAPE AQUA AFRICA
+                </span>
+
+                <h2>
+               Bienvenue dans votre espace
+                </h2>
+   <p>Retrouvez ici une vue générale de vos activités de recensement.
+                </p>
+
+            </div>
+
+            <div class="welcome-icon">
+                💧
+            </div>
+
+        </section>
+
+      <!-- STATISTIQUES -->
+<section class="section-dashboard">
+
+    <div class="section-heading">
+        <div>
+            <h2>Vue d'ensemble</h2>
+            <p>Situation de vos recensements</p>
+        </div>
+    </div>
+
+   <!-- CATEGORIES D'OUVRAGES -->
+<div class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-icon icon-blue">
+            <i data-lucide="droplets"></i>
+        </div>
+        <div class="stat-details">
+            <span>Ouvrage forage</span>
+            <strong id="ouvrageForageCount">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-orange">
+            <i data-lucide="clipboard-list"></i>
+        </div>
+        <div class="stat-details">
+            <span>Ouvrage forage manuel</span>
+            <strong id="ouvrageManuelCount">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-green">
+            <i data-lucide="building-2"></i>
+        </div>
+        <div class="stat-details">
+            <span>Ouvrage AEP</span>
+            <strong id="ouvrageAepCount">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-red">
+            <i data-lucide="map-pin"></i>
+        </div>
+        <div class="stat-details">
+            <span>Ouvrage localité</span>
+            <strong id="ouvrageLocaliteCount">0</strong>
+        </div>
+    </article>
+
+</div>
+
+   <!-- SUIVI DES FICHES -->
+<div class="section-heading">
+    <div>
+        <h2>Suivi des fiches</h2>
+        <p>État de traitement de vos recensements</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-icon icon-blue">
+            <i data-lucide="files"></i>
+        </div>
+        <div class="stat-details">
+            <span>Total des fiches</span>
+            <strong id="totalForages">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-orange">
+            <i data-lucide="file-pen-line"></i>
+        </div>
+        <div class="stat-details">
+            <span>Brouillons</span>
+            <strong id="fichesBrouillons">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-blue">
+            <i data-lucide="send"></i>
+        </div>
+        <div class="stat-details">
+            <span>Soumises</span>
+            <strong id="foragesAttente">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-green">
+            <i data-lucide="circle-check"></i>
+        </div>
+        <div class="stat-details">
+            <span>Validées</span>
+            <strong id="foragesValides">0</strong>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon icon-red">
+            <i data-lucide="circle-x"></i>
+        </div>
+        <div class="stat-details">
+            <span>Rejetées</span>
+            <strong id="foragesRejetes">0</strong>
+        </div>
+    </article>
+
+</div>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+</section>
+        <!-- ACTIVITE RECENTE -->
+<!-- ACTIVITE RECENTE -->
+<section class="section-dashboard activite-recente">
+    <div class="section-heading">
+        <div>
+            <h2>Activité récente</h2>
+            <p>Vos cinq dernières fiches de recensement</p>
+        </div>
+    </div>
+    <!-- AFFICHAGE ORDINATEUR : TABLEAU -->
+    <div class="table-container activite-desktop">
+        <table class="table-activite">
+            <thead>
+                <tr>
+                    <th>N° fiche</th>
+                    <th>Région</th>
+                    <th>Préfecture</th>
+                    <th>Village / Quartier</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody id="activiteRecente">
+                <tr>
+                    <td colspan="6" class="table-message">
+                        Chargement des fiches...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- AFFICHAGE TELEPHONE : CARTES -->
+    <div class="activite-mobile" id="activiteRecenteMobile">
+        <div class="activite-mobile-message">
+            Chargement des fiches...
+        </div>
+    </div>
+</section>
+
+        <!-- PIED DE PAGE -->
+        <footer class="footer">
+            © 2026 SNAPE AQUA AFRICA — Tous droits réservés.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Icônes Lucide -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Chargement du menu commun -->
+<script type="module" src="menu-enqueteur.js"></script>
+
+<!-- JavaScript du tableau de bord -->
+<script type="module" src="enqueteur.js"></script>
+
+</body>
+</html>

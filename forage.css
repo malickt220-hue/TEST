@@ -1,0 +1,591 @@
+/* =========================================
+   SNAPE AQUA AFRICA
+   FORMULAIRE DE RECENSEMENT
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --primary: #087E78;
+    --primary-dark: #075B56;
+    --primary-light: #EAF5F4;
+    --background: #F4F7F8;
+    --white: #FFFFFF;
+    --text: #263238;
+    --muted: #718096;
+    --border: #E1E8EC;
+    --danger: #DC3545;
+    --success: #198754;
+    --shadow: 0 4px 18px rgba(31, 55, 66, 0.05);
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+/* STRUCTURE GENERALE */
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+}
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+}
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: bold;
+}
+.sidebar-brand h2 {
+    font-size: 15px;
+    color: var(--primary-dark);
+}
+.sidebar-brand span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.nav-link {
+    text-decoration: none;
+    color: #52616B;
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+.nav-link:hover,
+.nav-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+}
+/* CONTENU PRINCIPAL */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+.topbar {
+    background: var(--white);
+    padding: 23px 25px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.page-label {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+.topbar h1 {
+    font-size: 23px;
+    color: var(--primary-dark);
+    margin-bottom: 7px;
+}
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
+.btn-quitter {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    background: #FFF4F4;
+    color: var(--danger);
+    border: 1px solid #F5D3D6;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* BARRE DE PROGRESSION */
+.progress-card {
+    background: var(--white);
+    padding: 19px 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+.progress-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 13px;
+}
+.progress-information strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+.progress-information span {
+    color: var(--muted);
+    font-size: 12px;
+}
+#progressionPourcentage {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+.progress-track {
+    height: 7px;
+    background: #E8EEEE;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.progress-fill {
+    width: 11.11%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+/* DISPOSITION DU FORMULAIRE */
+.form-layout {
+    display: block;
+    width: 100%;
+}
+.form-container {
+    width: 100%;
+    min-width: 0;
+}
+#formulaireForage {
+    width: 100%;
+}
+/* MASQUER LE MENU DES RUBRIQUES */
+.steps-sidebar {
+    display: none !important;
+}
+/* SECTIONS */
+.form-section {
+    display: none;
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 28px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    animation: apparition 0.25s ease;
+}
+.form-section.active {
+    display: block;
+}
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+.section-number {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+.section-heading h2 {
+    font-size: 19px;
+    color: var(--primary-dark);
+    margin: 2px 0 7px;
+}
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.subsection-heading {
+    margin: 25px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+.subsection-heading h3 {
+    font-size: 14px;
+    color: var(--primary);
+}
+/* CHAMPS DU FORMULAIRE */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 20px;
+}
+.form-group {
+    min-width: 0;
+}
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #45545D;
+    font-size: 12px;
+    font-weight: 600;
+}
+.required {
+    color: var(--danger);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(8, 126, 120, 0.10);
+}
+.form-group input:disabled,
+.form-group select:disabled {
+    background: #F0F2F3;
+    cursor: not-allowed;
+}
+.form-group input[readonly] {
+    background: #F5F8F8;
+    color: #63747C;
+}
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+/* CHAMP DATE */
+#date_recensement {
+    width: 190px;
+    max-width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding: 6px 9px;
+    font-size: 13px;
+}
+/* GPS */
+.gps-information {
+    background: var(--primary-light);
+    border: 1px solid #D1E9E6;
+    border-radius: 9px;
+    padding: 16px;
+    margin-bottom: 23px;
+}
+.gps-information strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+.gps-information p {
+    color: #58736F;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.btn-gps {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid #C7E5E2;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-gps:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+/* NAVIGATION */
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+.btn-navigation {
+    min-height: 45px;
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-precedent {
+    background: var(--white);
+    color: #52616B;
+}
+.btn-suivant {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    margin-left: auto;
+}
+.btn-navigation:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+/* ACTIONS FINALES */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.form-actions button {
+    min-height: 46px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#btnBrouillon {
+    background: #EDF1F3;
+    color: #45545D;
+}
+#btnSoumettre {
+    background: var(--primary);
+    color: white;
+}
+.form-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+/* MESSAGES */
+#messageFormulaire {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+/* TABLETTE */
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+    .main-content {
+        padding: 20px;
+    }
+    .form-section {
+        padding: 22px;
+    }
+}
+/* TELEPHONE */
+@media (max-width: 750px) {
+    .dashboard {
+        display: block;
+    }
+    .sidebar {
+        display: none;
+    }
+    .main-content {
+        padding: 8px;
+    }
+    .topbar {
+        padding: 12px;
+        margin-bottom: 10px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .topbar h1 {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+    .topbar p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+    .btn-quitter {
+        width: 100%;
+        min-height: 38px;
+        padding: 8px;
+    }
+    .progress-card {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    .progress-information {
+        margin-bottom: 8px;
+    }
+    .form-section {
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+    .section-heading {
+        gap: 8px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+    }
+    .section-number {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 12px;
+    }
+    .section-heading h2 {
+        font-size: 15px;
+    }
+    .section-heading p {
+        font-size: 10px;
+    }
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .form-group label {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group select {
+        min-height: 36px;
+        height: 36px;
+        padding: 6px 8px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+    #date_recensement {
+        width: 165px;
+        max-width: 165px;
+        height: 36px;
+        min-height: 36px;
+        font-size: 13px;
+    }
+    .form-group textarea {
+        min-height: 65px;
+        padding: 7px;
+        font-size: 14px;
+    }
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    .subsection-heading {
+        margin: 15px 0 10px;
+        padding-bottom: 6px;
+    }
+    .form-navigation {
+        margin: 8px 0;
+        gap: 8px;
+    }
+    .btn-navigation {
+        flex: 1;
+        min-height: 38px;
+        padding: 8px;
+        font-size: 12px;
+    }
+    .form-actions {
+        flex-direction: column;
+        padding: 10px;
+        gap: 8px;
+    }
+    .form-actions button {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px;
+    }
+    .btn-gps {
+        min-height: 38px;
+        padding: 8px;
+    }
+}
+/* PETITS TELEPHONES */
+@media (max-width: 360px) {
+    .topbar h1 {
+        font-size: 16px;
+    }
+    .form-section {
+        padding: 10px;
+    }
+    .form-grid {
+        gap: 9px 7px;
+    }
+    .form-group input,
+    .form-group select {
+        font-size: 13px;
+    }
+    #date_recensement {
+        width: 150px;
+        max-width: 150px;
+    }
+}
+
+.dashboard {
+    display: block;
+    min-height: 100vh;
+}
+
+.main-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}

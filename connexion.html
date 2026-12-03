@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087E78">
+<title>Connexion | SNAPE AQUA AFRICA</title>
+<link rel="stylesheet" href="connexion.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    [hidden] {
+        display: none !important;
+    }
+</style>
+</head>
+<body>
+<main class="page-connexion">
+<section class="login-wrapper">
+    <!-- IDENTITE -->
+    <header class="logo">
+        <div class="logo-symbole">
+            <svg viewBox="0 0 64 64" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M32 4C32 4 10 29 10 42C10 54 19.8 62 32 62C44.2 62 54 54 54 42C54 29 32 4 32 4Z"
+                    fill="url(#logoGradient)"
+                />
+                <path
+                    d="M21 42C25 37 39 37 44 42"
+                    stroke="white"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                />
+                <path
+                    d="M23 49C28 46 36 46 41 49"
+                    stroke="white"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                />
+                <defs>
+                    <linearGradient id="logoGradient"
+                        x1="10" y1="4" x2="54" y2="62"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#13A9A0"/>
+                        <stop offset="1" stop-color="#075B56"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="logo-texte">
+            <h1>SNAPE AQUA</h1>
+            <span>AFRICA</span>
+        </div>
+        <p>Plateforme de recensement des ouvrages hydrauliques</p>
+    </header>
+    <!-- CARTE PRINCIPALE -->
+    <section class="login-card" id="zoneConnexion">
+        <div class="card-header">
+            <span class="card-indicator">
+                ESPACE UTILISATEUR
+            </span>
+            <h2>Bienvenue</h2>
+            <p class="description">
+                Connectez-vous à votre espace de travail.
+            </p>
+        </div>
+        <!-- ETAT INTERNET -->
+        <div id="etatConnexion" class="etat-connexion">
+            Vérification de la connexion...
+        </div>
+        <!-- 1. CONNEXION EMAIL -->
+        <form id="connexionForm">
+            <div class="form-group">
+                <label for="email">
+                    Adresse e-mail
+                </label>
+                <div class="input-container">
+                    <i data-lucide="mail"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="exemple@email.com"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">
+                    Mot de passe
+                </label>
+                <div class="input-container password-container">
+                    <i data-lucide="lock-keyhole"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="toggle-password"
+                        aria-label="Afficher le mot de passe"
+                        aria-pressed="false"
+                        title="Afficher le mot de passe"
+                    >
+                        <i data-lucide="eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="forgot-password">
+                <a href="mot-de-passe-oublie.html">
+                    Mot de passe oublié ?
+                </a>
+            </div>
+            <button
+                type="submit"
+                id="btnConnexion"
+                class="btn-connexion"
+            >
+                <span>Se connecter</span>
+                <i data-lucide="arrow-right"></i>
+            </button>
+        </form>
+        <!-- MESSAGES COMMUNS -->
+        <p id="message" role="alert" aria-live="polite"></p>
+        <!-- 2. CREATION DU PIN -->
+        <section id="zoneCreationPin" hidden>
+            <div class="card-header">
+                <span class="card-indicator">
+                    SECURITE DU COMPTE
+                </span>
+                <h2>Créer votre PIN</h2>
+                <p class="description">
+                    Choisissez un code personnel à 6 chiffres
+                    pour accéder à votre espace hors connexion.
+                </p>
+            </div>
+            <div class="form-group">
+                <label for="nouveauPin">
+                    Votre nouveau PIN
+                </label>
+                <div class="input-container">
+                    <i data-lucide="lock"></i>
+                    <input
+                        type="password"
+                        id="nouveauPin"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        autocomplete="new-password"
+                        placeholder="6 chiffres"
+                    >
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirmationPin">
+                    Confirmer votre PIN
+                </label>
+                <div class="input-container">
+                    <i data-lucide="shield-check"></i>
+                    <input
+                        type="password"
+                        id="confirmationPin"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        autocomplete="new-password"
+                        placeholder="Confirmez les 6 chiffres"
+                    >
+                </div>
+            </div>
+            <button
+                type="button"
+                id="btnCreerPin"
+                class="btn-connexion"
+            >
+                <span>Enregistrer mon PIN</span>
+                <i data-lucide="check"></i>
+            </button>
+        </section>
+        <!-- 3. ACCES AVEC PIN -->
+        <section id="zonePin" hidden>
+            <div class="card-header">
+                <span class="card-indicator">
+                    ACCES HORS CONNEXION
+                </span>
+                <h2>Bienvenue</h2>
+                <p class="description">
+                    Saisissez votre adresse e-mail et votre PIN personnel
+                    pour accéder à votre espace de travail.
+                </p>
+            </div>
+            <!-- IDENTIFICATION DU COMPTE -->
+            <div class="form-group">
+                <label for="emailPin">
+                    Adresse e-mail du compte
+                </label>
+                <div class="input-container">
+                    <i data-lucide="mail"></i>
+                    <input
+                        type="email"
+                        id="emailPin"
+                        placeholder="exemple@email.com"
+                        autocomplete="username"
+                    >
+                </div>
+            </div>
+            <!-- PIN PERSONNEL -->
+            <div class="form-group">
+                <label for="pinConnexion">
+                    Votre PIN à 6 chiffres
+                </label>
+                <div class="input-container">
+                    <i data-lucide="lock-keyhole"></i>
+                    <input
+                        type="password"
+                        id="pinConnexion"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        autocomplete="off"
+                        placeholder="Entrez votre PIN"
+                    >
+                </div>
+            </div>
+            <button
+                type="button"
+                id="btnVerifierPin"
+                class="btn-connexion"
+            >
+                <span>Accéder à mon espace</span>
+                <i data-lucide="arrow-right"></i>
+            </button>
+            <div class="forgot-password">
+                <button
+                    type="button"
+                    id="btnRetourConnexion"
+                >
+                    Se connecter avec mon mot de passe
+                </button>
+            </div>
+        </section>
+        <!-- INSCRIPTION -->
+        <div class="register-link">
+            <span>Vous n'avez pas encore de compte ?</span>
+            <a href="inscription.html">
+                Créer un compte
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+        </div>
+    </section>
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        <div class="footer-line"></div>
+        <p>
+            © 2026 SNAPE AQUA AFRICA
+        </p>
+        <span>
+            Plateforme de gestion des données hydrauliques
+        </span>
+    </footer>
+</section>
+</main>
+<!-- ICONES LUCIDE -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- JAVASCRIPT CONNEXION -->
+<script type="module" src="connexion.js"></script>
+</body>
+</html>

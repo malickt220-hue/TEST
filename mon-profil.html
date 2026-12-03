@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075B56">
+<title>Mon profil | SNAPE AQUA AFRICA</title>
+<link rel="stylesheet" href="enqueteur-design.css">
+<link rel="stylesheet" href="mon-profil.css">
+<link rel="stylesheet" href="dialogues.css">
+</head>
+<body>
+<div class="dashboard">
+<!-- MENU LATERAL COMMUN -->
+<div id="menuEnqueteurContainer"></div>
+<!-- VOILE MOBILE -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- CONTENU PRINCIPAL -->
+<main class="main-content">
+    <!-- BARRE SUPERIEURE -->
+    <header class="topbar">
+        <button
+            id="btnMenu"
+            class="btn-menu"
+            aria-label="Ouvrir le menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            type="button">
+            ☰
+        </button>
+        <div class="topbar-title">
+            <h1>Mon profil</h1>
+        </div>
+    </header>
+    <!-- CONTENU DU PROFIL -->
+    <section class="section-profil">
+        <div class="profil-heading">
+            <h2>Informations personnelles</h2>
+            <p>
+                Consultez les informations associées à votre compte.
+            </p>
+        </div>
+        <!-- CARTE IDENTITE -->
+        <div class="carte-profil">
+            <div class="profil-avatar-container">
+                <div class="profil-avatar" id="profilAvatarPrincipal">
+                    <span>EN</span>
+                </div>
+            </div>
+            <div class="profil-informations">
+                <div class="profil-nom">
+                    <h2 id="profilNomComplet">
+                        Nom et prénom
+                    </h2>
+                    <span class="badge-role">
+                        Enquêteur
+                    </span>
+                </div>
+                <div class="profil-details">
+                    <div class="profil-information">
+                        <span>Identifiant</span>
+                        <strong id="profilIdentifiant">--</strong>
+                    </div>
+                    <div class="profil-information">
+                        <span>Adresse e-mail</span>
+                        <strong id="profilEmail">--</strong>
+                    </div>
+                    <div class="profil-information">
+                        <span>Téléphone</span>
+                        <strong id="profilTelephone">--</strong>
+                    </div>
+                    <div class="profil-information">
+                        <span>Statut du compte</span>
+                        <strong id="profilStatut">--</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- SECURITE DU COMPTE -->
+        <div class="carte-securite">
+            <div class="securite-description">
+                <h3>Sécurité du compte</h3>
+                <p>
+                    Modifiez votre mot de passe pour protéger
+                    votre compte.
+                </p>
+            </div>
+            <button
+                type="button"
+                class="btn-modifier-mot-de-passe"
+                id="btnModifierMotDePasse">
+                <i data-lucide="lock"></i>
+                <span>Modifier mon mot de passe</span>
+            </button>
+        </div>
+    </section>
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        © 2026 SNAPE AQUA AFRICA — Tous droits réservés.
+    </footer>
+</main>
+</div>
+<!-- =========================================
+     FENETRE MODIFICATION MOT DE PASSE
+========================================= -->
+<div
+    class="fenetre-mot-de-passe"
+    id="fenetreMotDePasse"
+    hidden>
+<div
+    class="contenu-mot-de-passe"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titreMotDePasse">
+    <!-- ENTETE -->
+    <div class="entete-mot-de-passe">
+        <div>
+            <h2 id="titreMotDePasse">
+                Modifier le mot de passe
+            </h2>
+            <p>
+                Confirmez votre ancien mot de passe
+                avant de choisir le nouveau.
+            </p>
+        </div>
+        <button
+            type="button"
+            id="fermerMotDePasse"
+            class="btn-fermer-mot-de-passe"
+            aria-label="Fermer">
+            &times;
+        </button>
+    </div>
+    <!-- FORMULAIRE -->
+    <form id="formMotDePasse">
+        <!-- ANCIEN MOT DE PASSE -->
+        <div class="champ-mot-de-passe">
+            <label for="ancienMotDePasse">
+                Ancien mot de passe
+            </label>
+            <div class="conteneur-input-mot-de-passe">
+                <input
+                    type="password"
+                    id="ancienMotDePasse"
+                    autocomplete="current-password"
+                    required
+                    placeholder="Saisissez votre mot de passe actuel">
+                <button
+                    type="button"
+                    class="btn-afficher-mot-de-passe"
+                    data-target="ancienMotDePasse"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false">
+                    <i data-lucide="eye"></i>
+                </button>
+            </div>
+        </div>
+        <!-- NOUVEAU MOT DE PASSE -->
+        <div class="champ-mot-de-passe">
+            <label for="nouveauMotDePasse">
+                Nouveau mot de passe
+            </label>
+            <div class="conteneur-input-mot-de-passe">
+                <input
+                    type="password"
+                    id="nouveauMotDePasse"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                    placeholder="Minimum 8 caractères">
+                <button
+                    type="button"
+                    class="btn-afficher-mot-de-passe"
+                    data-target="nouveauMotDePasse"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false">
+                    <i data-lucide="eye"></i>
+                </button>
+            </div>
+        </div>
+        <!-- CONFIRMATION -->
+        <div class="champ-mot-de-passe">
+            <label for="confirmationMotDePasse">
+                Confirmer le nouveau mot de passe
+            </label>
+            <div class="conteneur-input-mot-de-passe">
+                <input
+                    type="password"
+                    id="confirmationMotDePasse"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                    placeholder="Saisissez à nouveau le mot de passe">
+                <button
+                    type="button"
+                    class="btn-afficher-mot-de-passe"
+                    data-target="confirmationMotDePasse"
+                    aria-label="Afficher le mot de passe"
+                    aria-pressed="false">
+                    <i data-lucide="eye"></i>
+                </button>
+            </div>
+        </div>
+        <!-- MESSAGE -->
+        <p
+            class="message-mot-de-passe"
+            id="messageMotDePasse"
+            role="status"
+            aria-live="polite">
+        </p>
+        <!-- ACTIONS -->
+        <div class="actions-mot-de-passe">
+            <button
+                type="button"
+                id="annulerMotDePasse"
+                class="btn-annuler-mot-de-passe">
+                Annuler
+            </button>
+            <button
+                type="submit"
+                id="enregistrerMotDePasse"
+                class="btn-enregistrer-mot-de-passe">
+                Enregistrer
+            </button>
+        </div>
+    </form>
+</div>
+</div>
+<!-- ICONES LUCIDE -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- MENU COMMUN -->
+<script type="module" src="menu-enqueteur.js"></script>
+<!-- JAVASCRIPT DU PROFIL -->
+<script type="module" src="mon-profil.js"></script>
+</body>
+</html>

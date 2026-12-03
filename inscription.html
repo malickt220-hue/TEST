@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075B56">
+<title>Inscription | SNAPE AQUA AFRICA</title>
+<link rel="stylesheet" href="inscription.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="page-inscription">
+    <section class="inscription-wrapper">
+        <!-- IDENTITE SNAPE AQUA AFRICA -->
+        <header class="logo">
+            <div class="logo-symbole">
+                <svg viewBox="0 0 64 64" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M32 4C32 4 10 29 10 42C10 54 19.8 62 32 62C44.2 62 54 54 54 42C54 29 32 4 32 4Z"
+                        fill="url(#logoGradient)"
+                    />
+                    <path
+                        d="M21 42C25 37 39 37 44 42"
+                        stroke="white"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        d="M23 49C28 46 36 46 41 49"
+                        stroke="white"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                    />
+                    <defs>
+                        <linearGradient id="logoGradient"
+                            x1="10" y1="4" x2="54" y2="62"
+                            gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#13A9A0"/>
+                            <stop offset="1" stop-color="#075B56"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="logo-texte">
+                <h1>SNAPE AQUA</h1>
+                <span>AFRICA</span>
+            </div>
+            <p>Plateforme de recensement des ouvrages hydrauliques</p>
+        </header>
+        <!-- CARTE D'INSCRIPTION -->
+        <section class="inscription-card">
+            <div class="card-header">
+                <span class="card-indicator">
+                    ESPACE ENQUETEUR
+                </span>
+                <h2>Créer un compte</h2>
+                <p class="description">
+                    Inscrivez-vous pour accéder à votre espace de travail.
+                </p>
+            </div>
+            <!-- FORMULAIRE -->
+            <form id="inscriptionForm">
+                <div class="form-group">
+                    <label for="nom_complet">
+                        Nom complet
+                    </label>
+                    <div class="input-container">
+                        <i data-lucide="user-round"></i>
+                        <input
+                            type="text"
+                            id="nom_complet"
+                            placeholder="Votre nom complet"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="telephone">
+                        Téléphone
+                    </label>
+                    <div class="input-container">
+                        <i data-lucide="phone"></i>
+                        <input
+                            type="tel"
+                            id="telephone"
+                            placeholder="Votre numéro de téléphone"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">
+                        Adresse e-mail
+                    </label>
+                    <div class="input-container">
+                        <i data-lucide="mail"></i>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="exemple@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        Mot de passe
+                    </label>
+                    <div class="input-container">
+                        <i data-lucide="lock-keyhole"></i>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Minimum 8 caractères"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirmer le mot de passe
+                    </label>
+                    <div class="input-container">
+                        <i data-lucide="shield-check"></i>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirmez votre mot de passe"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+                </div>
+                <!-- MESSAGES -->
+                <p id="message" role="alert" aria-live="polite"></p>
+                <!-- BOUTON -->
+                <button
+                    type="submit"
+                    id="btnInscription"
+                    class="btn-inscription"
+                >
+                    <span>Créer mon compte</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+            <!-- RETOUR CONNEXION -->
+            <div class="login-link">
+                <span>Vous avez déjà un compte ?</span>
+                <a href="connexion.html">
+                    Se connecter
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+        <!-- PIED DE PAGE -->
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <p>© 2026 SNAPE AQUA AFRICA</p>
+            <span>
+                Plateforme de gestion des données hydrauliques
+            </span>
+        </footer>
+    </section>
+</main>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+<script type="module" src="inscription.js"></script>
+</body>
+</html>

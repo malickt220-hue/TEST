@@ -1,0 +1,773 @@
+/* =========================================
+   FICHES.CSS
+   STYLES SPECIFIQUES A LA PAGE DES FICHES
+   DESIGN COMMUN : enqueteur-design.css
+========================================= */
+/* =========================================
+   BARRE D'ACTION
+========================================= */
+.barre-action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 24px 18px 8px;
+}
+.btn-nouveau-forage-manuel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-height: 38px;
+    padding: 8px 13px;
+    background: var(--principal);
+    color: var(--blanc);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.btn-nouveau-forage-manuel:hover {
+    background: var(--principal-fonce);
+}
+.icone-plus {
+    font-size: 18px;
+    line-height: 1;
+}
+/* =========================================
+   DESCRIPTION
+========================================= */
+.section-dashboard {
+    margin-top: 0;
+    padding-top: 0;
+    min-width: 0;
+}
+.section-heading {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+.section-heading p {
+    color: var(--secondaire);
+    font-size: 14px;
+    line-height: 1.5;
+}
+/* =========================================
+   STATISTIQUES
+========================================= */
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.carte-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 16px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.carte-stat span {
+    color: var(--secondaire);
+    font-size: 13px;
+    line-height: 1.4;
+}
+.carte-stat strong {
+    color: var(--texte);
+    font-size: 27px;
+    line-height: 1.2;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+/* =========================================
+   LISTE DES FICHES
+========================================= */
+.liste-fiches {
+    width: 100%;
+    min-width: 0;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.liste-entete {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--bordure);
+}
+.liste-entete h3 {
+    color: var(--texte);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.liste-entete p {
+    margin-top: 5px;
+    color: var(--secondaire);
+    font-size: 13px;
+    line-height: 1.5;
+}
+/* =========================================
+   RECHERCHE ET FILTRE
+========================================= */
+.recherche {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+.recherche input,
+.recherche select {
+    height: 44px;
+    min-width: 0;
+    padding: 0 13px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--blanc);
+    color: var(--texte);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+.recherche input {
+    flex: 1;
+    width: 100%;
+}
+.recherche select {
+    width: 190px;
+    flex-shrink: 0;
+}
+.recherche input:focus,
+.recherche select:focus {
+    border-color: var(--principal);
+    box-shadow: 0 0 0 3px rgba(8,126,120,0.10);
+}
+.recherche input::placeholder {
+    color: #9AA5AA;
+}
+/* =========================================
+   MESSAGES
+========================================= */
+#messageChargement {
+    padding: 22px;
+    color: var(--secondaire);
+    font-size: 13px;
+    text-align: center;
+}
+.message-vide {
+    padding: 35px 20px;
+    text-align: center;
+}
+.message-vide strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--texte);
+    font-size: 15px;
+}
+.message-vide p {
+    color: var(--secondaire);
+    font-size: 13px;
+}
+/* =========================================
+   TABLEAU - ORDINATEUR
+========================================= */
+.table-responsive {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.table-responsive table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+.table-responsive thead {
+    background: #F5F8F9;
+}
+.table-responsive th {
+    padding: 14px 12px;
+    color: var(--secondaire);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--bordure);
+}
+.table-responsive td {
+    padding: 14px 12px;
+    color: var(--texte);
+    font-size: 13px;
+    border-bottom: 1px solid var(--bordure);
+    vertical-align: middle;
+}
+.table-responsive tbody tr:hover {
+    background: #F8FBFB;
+}
+.table-responsive tbody tr:last-child td {
+    border-bottom: none;
+}
+/* =========================================
+   BADGES DE STATUT
+========================================= */
+.badge-statut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge-statut.statut-brouillon,
+.badge-statut.brouillon {
+    background: #FFF4D6;
+    color: #956A00;
+}
+.badge-statut.statut-soumise,
+.badge-statut.soumise {
+    background: #E4F1FF;
+    color: #1765A5;
+}
+.badge-statut.statut-validee,
+.badge-statut.validee {
+    background: #DFF5E8;
+    color: #187747;
+}
+.badge-statut.statut-rejetee,
+.badge-statut.rejetee {
+    background: #FCE5E5;
+    color: #B42318;
+}
+.badge-statut.inconnu {
+    background: #EDF0F2;
+    color: #59636E;
+}
+/* =========================================
+   BOUTONS D'ACTION - ORDINATEUR
+========================================= */
+.actions-fiche {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+}
+.btnVoir,
+.btnModifier,
+.btnSupprimer {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 9px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+.btnVoir {
+    background: #E5F2FF;
+    color: #1765A5;
+}
+.btnModifier {
+    background: #FFF2D9;
+    color: #946200;
+}
+.btnSupprimer {
+    background: #FCE8E8;
+    color: #B42318;
+}
+.btnVoir:hover,
+.btnModifier:hover,
+.btnSupprimer:hover {
+    opacity: 0.75;
+}
+/* =========================================
+   FENETRE MODALE
+========================================= */
+.fenetre-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15,30,35,0.55);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.fenetre-modal.active {
+    display: flex;
+}
+.contenu-modal {
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--blanc);
+    border-radius: 14px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.18);
+}
+.entete-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid var(--bordure);
+}
+.entete-modal h2 {
+    color: var(--texte);
+    font-size: 18px;
+}
+.entete-modal p {
+    margin-top: 5px;
+    color: var(--secondaire);
+    font-size: 13px;
+}
+.btnFermer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: #F1F4F5;
+    color: var(--texte);
+    font-size: 22px;
+    cursor: pointer;
+}
+#detailsFiche {
+    padding: 20px;
+}
+/* =========================================
+   DETAILS D'UNE FICHE
+========================================= */
+.detail-section {
+    margin-bottom: 22px;
+    padding: 18px;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+}
+.detail-section h3 {
+    margin-bottom: 15px;
+    color: var(--principal);
+    font-size: 15px;
+    font-weight: 700;
+}
+.detail-grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+.detail-item {
+    min-width: 0;
+}
+.detail-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--secondaire);
+    font-size: 12px;
+    font-weight: 600;
+}
+.detail-item span {
+    display: block;
+    color: var(--texte);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+/* =========================================
+   IMAGES ET SIGNATURES
+========================================= */
+#detailsFiche img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+.signature-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+.signature-box {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    text-align: center;
+}
+.signature-box h4 {
+    margin-bottom: 10px;
+    color: var(--secondaire);
+    font-size: 13px;
+}
+.zone-signature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    background: #F8FAFA;
+    border-radius: 6px;
+}
+/* =========================================
+   RESPONSIVE - TABLETTES
+   769 PX A 1100 PX
+========================================= */
+@media (max-width: 1100px) {
+    .statistiques {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+/* =========================================
+   RESPONSIVE - TABLETTES COMPACTES
+   601 PX A 768 PX
+========================================= */
+@media (min-width: 601px) and (max-width: 768px) {
+    .barre-action {
+        margin: 20px 16px 8px;
+    }
+    .section-dashboard {
+        padding: 20px;
+    }
+    .statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .carte-stat {
+        min-height: 90px;
+        padding: 14px;
+    }
+    .recherche {
+        gap: 10px;
+        padding: 14px;
+    }
+    .recherche select {
+        width: 170px;
+    }
+    .liste-entete {
+        padding: 16px;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+    .table-responsive table {
+        min-width: 850px;
+    }
+}
+/* =========================================
+   RESPONSIVE - TELEPHONES
+   600 PX ET MOINS
+========================================= */
+@media (max-width: 600px) {
+    /* BARRE D'ACTION */
+    .barre-action {
+        margin: 20px 14px 6px;
+    }
+    .btn-nouveau-forage-manuel {
+        min-height: 38px;
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+    /* DESCRIPTION */
+    .section-heading {
+        margin-bottom: 10px;
+    }
+    .section-heading p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    /* STATISTIQUES */
+    .statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+    .carte-stat {
+        min-height: 82px;
+        padding: 12px;
+        gap: 6px;
+        border-radius: 10px;
+    }
+    .carte-stat span {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+    .carte-stat strong {
+        font-size: 23px;
+    }
+    /* EN-TETE DE LISTE */
+    .liste-entete {
+        padding: 14px;
+    }
+    .liste-entete h3 {
+        font-size: 15px;
+    }
+    .liste-entete p {
+        font-size: 12px;
+    }
+    /* RECHERCHE ET FILTRE */
+    .recherche {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+    .recherche input,
+    .recherche select {
+        width: 100%;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 13px;
+        font-size: 16px;
+    }
+    /* TABLEAU TRANSFORME EN CARTES */
+    .table-responsive {
+        overflow-x: visible;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .table-responsive table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+    .table-responsive thead {
+        display: none;
+    }
+    .table-responsive tbody {
+        display: block;
+        width: 100%;
+    }
+    .table-responsive tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 10px;
+        border: 1px solid var(--bordure);
+        border-radius: 12px;
+        background: var(--blanc);
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .table-responsive tbody tr:hover {
+        background: var(--blanc);
+    }
+    .table-responsive tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        padding: 11px 0;
+        border-bottom: 1px solid #EDF0F2;
+        font-size: 12px;
+        text-align: right;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+    .table-responsive tbody td:last-child {
+        border-bottom: none;
+    }
+    .table-responsive tbody td::before {
+        flex: 0 0 40%;
+        min-width: 0;
+        color: var(--secondaire);
+        font-size: 11px;
+        font-weight: 600;
+        text-align: left;
+    }
+    .table-responsive tbody td:nth-child(1)::before {
+        content: "N° Fiche";
+    }
+    .table-responsive tbody td:nth-child(2)::before {
+        content: "Date";
+    }
+    .table-responsive tbody td:nth-child(3)::before {
+        content: "Enquêteur";
+    }
+    .table-responsive tbody td:nth-child(4)::before {
+        content: "Préfecture";
+    }
+    .table-responsive tbody td:nth-child(5)::before {
+        content: "Commune";
+    }
+    .table-responsive tbody td:nth-child(6)::before {
+        content: "Village / Quartier";
+    }
+    .table-responsive tbody td:nth-child(7)::before {
+        content: "Statut";
+    }
+    /* ACTIONS */
+    .table-responsive tbody td:nth-child(8)::before {
+        content: "Action";
+        flex: 0 0 20%;
+    }
+    .actions-fiche {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        flex: 1 1 0;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        gap: 5px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    .btnVoir,
+    .btnModifier,
+    .btnSupprimer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        height: 34px;
+        padding: 4px 2px;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+    /* FENETRE DE DETAILS */
+    .fenetre-modal {
+        padding: 10px;
+    }
+    .contenu-modal {
+        max-height: 94vh;
+        border-radius: 10px;
+    }
+    .entete-modal {
+        padding: 14px;
+    }
+    .entete-modal h2 {
+        font-size: 16px;
+    }
+    #detailsFiche {
+        padding: 12px;
+    }
+    .detail-section {
+        padding: 13px;
+        margin-bottom: 14px;
+    }
+    .detail-grille {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .signature-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   ACTIONS AVEC CLASSE CELLULE-ACTIONS
+========================================= */
+@media (max-width: 600px) {
+    .table-responsive tbody td.cellule-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+    .table-responsive tbody td.cellule-actions::before {
+        flex: 0 0 20%;
+    }
+    .table-responsive tbody td.cellule-actions .actions-fiche {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        gap: 5px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    .table-responsive tbody td.cellule-actions .actions-fiche button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        height: 36px;
+        padding: 4px 2px;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+}
+/* =========================================
+   TRES PETITS TELEPHONES
+   380 PX ET MOINS
+========================================= */
+@media (max-width: 380px) {
+    .statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .carte-stat {
+        min-height: 76px;
+        padding: 10px;
+    }
+    .carte-stat span {
+        font-size: 11px;
+    }
+    .carte-stat strong {
+        font-size: 21px;
+    }
+    .table-responsive {
+        padding: 8px;
+    }
+    .table-responsive tbody tr {
+        padding: 9px;
+    }
+    .table-responsive tbody td::before {
+        flex-basis: 38%;
+    }
+    .table-responsive tbody td:nth-child(8)::before {
+        flex-basis: 20%;
+    }
+    .actions-fiche {
+        gap: 4px;
+    }
+    .btnVoir,
+    .btnModifier,
+    .btnSupprimer {
+        height: 32px;
+        padding: 4px 1px;
+        font-size: 9px;
+    }
+    .table-responsive tbody td.cellule-actions .actions-fiche {
+        gap: 3px;
+    }
+    .table-responsive tbody td.cellule-actions .actions-fiche button {
+        height: 33px;
+        padding: 3px 1px;
+        font-size: 9px;
+    }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075B56">
+<title>Ouvrage forage manuel | SNAPE AQUA AFRICA</title>
+<link rel="stylesheet" href="enqueteur-design.css">
+<link rel="stylesheet" href="OFM.css">
+</head>
+<body>
+<div class="dashboard">
+<!-- MENU LATERAL COMMUN -->
+<div id="menuEnqueteurContainer"></div>
+<!-- VOILE MOBILE -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- CONTENU PRINCIPAL -->
+<main class="main-content">
+    <!-- BARRE SUPERIEURE -->
+    <header class="topbar">
+        <button
+            id="btnMenu"
+            class="btn-menu"
+            aria-label="Ouvrir le menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            type="button">
+            ☰
+        </button>
+        <div class="topbar-title">
+            <h1>Ouvrage forage manuel</h1>
+        </div>
+    </header>
+    <!-- BARRE D'ACTION -->
+    <div class="barre-action">
+        <a href="forage-manuel.html" class="btn-nouveau-forage-manuel">
+            <span class="icone-plus">+</span>
+            <span>Nouveau forage manuel</span>
+        </a>
+    </div>
+    <!-- CONTENU -->
+    <section class="section-dashboard">
+        <!-- TITRE -->
+        <div class="section-heading">
+            <p>
+                Consultez et gérez les données collectées sur le terrain.
+            </p>
+        </div>
+        <!-- STATISTIQUES : 5 CARTES -->
+        <section class="statistiques">
+            <article class="carte-stat">
+                <span>Total des fiches</span>
+                <strong id="totalFiches">0</strong>
+            </article>
+            <article class="carte-stat">
+                <span>Brouillons</span>
+                <strong id="fichesBrouillons">0</strong>
+            </article>
+            <article class="carte-stat">
+                <span>Soumises</span>
+                <strong id="fichesSoumises">0</strong>
+            </article>
+            <article class="carte-stat">
+                <span>Validées</span>
+                <strong id="fichesValidees">0</strong>
+            </article>
+            <article class="carte-stat">
+                <span>Rejetées</span>
+                <strong id="fichesRejetees">0</strong>
+            </article>
+        </section>
+        <!-- LISTE DES FORAGES MANUELS -->
+        <section class="liste-fiches">
+            <div class="liste-entete">
+                <div>
+                    <h3>Liste des forages manuels recensés</h3>
+                    <p>
+                        Retrouvez l'ensemble de vos fiches de recensement.
+                    </p>
+                </div>
+            </div>
+            <!-- RECHERCHE -->
+            <div class="recherche">
+                <input
+                    type="search"
+                    id="rechercheFiche"
+                    placeholder="Rechercher un numéro, village, district ou préfecture..."
+                    autocomplete="off">
+                <select id="filtreStatut">
+                    <option value="">Tous les statuts</option>
+                    <option value="brouillon">Brouillons</option>
+                    <option value="soumis">Soumises</option>
+                    <option value="valide">Validées</option>
+                    <option value="rejete">Rejetées</option>
+                </select>
+            </div>
+            <!-- MESSAGE -->
+            <p
+                id="messageChargement"
+                role="status"
+                aria-live="polite">
+                Chargement des fiches...
+            </p>
+            <!-- TABLEAU : 8 COLONNES -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Numéro de fiche</th>
+                            <th>Date</th>
+                            <th>Enquêteur</th>
+                            <th>Préfecture</th>
+                            <th>Commune</th>
+                            <th>Village / Quartier</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listeForages">
+                    </tbody>
+                </table>
+            </div>
+            <!-- MESSAGE VIDE -->
+            <div id="messageVide" class="message-vide" hidden>
+                <strong>Aucune fiche trouvée</strong>
+                <p>Vos fiches de forage manuel apparaîtront ici.</p>
+            </div>
+        </section>
+    </section>
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        © 2026 SNAPE AQUA AFRICA — Tous droits réservés.
+    </footer>
+</main>
+</div>
+<!-- FENETRE DE CONSULTATION -->
+<div id="fenetreFiche" class="fenetre-modal" hidden>
+<div class="contenu-modal">
+    <div class="entete-modal">
+        <div>
+            <h2>Détails du forage manuel</h2>
+            <p>
+                Fiche de recensement SNAPE AQUA AFRICA
+            </p>
+        </div>
+        <button
+            id="fermerFiche"
+            class="btnFermer"
+            type="button"
+            aria-label="Fermer la fiche">
+            &times;
+        </button>
+    </div>
+    <div id="detailsFiche">
+        Chargement des informations...
+    </div>
+</div>
+</div>
+<!-- ICONES LUCIDE -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- MENU COMMUN -->
+<script type="module" src="menu-enqueteur.js"></script>
+<!-- JAVASCRIPT OUVRAGE FORAGE MANUEL -->
+<script type="module" src="OFM.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+/* =========================================
+   PAGE D'ACCUEIL ENQUETEUR
+========================================= */
+
+/* =========================================
+   SECTION BIENVENUE
+========================================= */
+
+.welcome-section {
+    margin: 30px 30px 0;
+    background: linear-gradient(115deg, #075B56, #0C9990);
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.welcome-content {
+    min-width: 0;
+}
+
+.welcome-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+.welcome-icon {
+    font-size: 60px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   STATISTIQUES DU TABLEAU DE BORD
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    border: 1px solid #EDF1F2;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.icon-blue {
+    background: #EAF2FF;
+}
+
+.icon-orange {
+    background: #FFF3E5;
+}
+
+.icon-green {
+    background: #E6F5ED;
+}
+
+.icon-red {
+    background: #FCE9E9;
+}
+
+.stat-details {
+    min-width: 0;
+}
+
+.stat-details span {
+    display: block;
+    color: var(--secondaire);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-details strong {
+    display: block;
+    color: var(--principal);
+    font-size: 29px;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--secondaire);
+}
+
+/* =========================================
+   ACTIVITE RECENTE
+========================================= */
+
+/* Affichage ordinateur */
+
+.activite-desktop {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.activite-mobile {
+    display: none;
+}
+
+.activite-recente {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Cartes mobiles */
+
+.activite-card {
+    background: #FFFFFF;
+    border: 1px solid #E5EBEF;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.activite-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #EDF0F2;
+}
+
+.activite-card-header strong {
+    color: #087E78;
+    font-size: 15px;
+}
+
+.activite-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.activite-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.activite-info span {
+    color: #7A8790;
+    font-size: 12px;
+}
+
+.activite-info strong {
+    color: #263238;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Statuts */
+
+.activite-statut {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.statut-brouillon {
+    background: #FFF3D6;
+    color: #A66A00;
+}
+
+.statut-soumise {
+    background: #E5F0FF;
+    color: #2563A6;
+}
+
+.statut-validee {
+    background: #E1F5E9;
+    color: #168348;
+}
+
+.statut-rejetee {
+    background: #FCE8E8;
+    color: #C03939;
+}
+
+.activite-mobile-message {
+    padding: 20px;
+    text-align: center;
+    color: #7A8790;
+    background: #FFFFFF;
+    border-radius: 12px;
+}
+
+/* =========================================
+   TABLEAU ACTIVITE - ORDINATEUR
+========================================= */
+
+.table-activite {
+    width: 100%;
+    min-width: 950px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+/* Largeur des colonnes */
+
+.table-activite th:nth-child(1),
+.table-activite td:nth-child(1) {
+    width: 14%;
+}
+
+.table-activite th:nth-child(2),
+.table-activite td:nth-child(2) {
+    width: 13%;
+}
+
+.table-activite th:nth-child(3),
+.table-activite td:nth-child(3) {
+    width: 16%;
+}
+
+.table-activite th:nth-child(4),
+.table-activite td:nth-child(4) {
+    width: 27%;
+}
+
+.table-activite th:nth-child(5),
+.table-activite td:nth-child(5) {
+    width: 15%;
+}
+
+.table-activite th:nth-child(6),
+.table-activite td:nth-child(6) {
+    width: 15%;
+}
+
+/* En-tetes */
+
+.table-activite thead th {
+    padding: 16px 12px;
+    background: #EDF5F4;
+    color: #087E78;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid #E1EAE9;
+}
+
+/* Cellules */
+
+.table-activite tbody td {
+    padding: 15px 12px;
+    font-size: 13px;
+    color: #334155;
+    vertical-align: middle;
+    border-bottom: 1px solid #E8EEF0;
+    line-height: 1.5;
+}
+
+/* Numero de fiche */
+
+.table-activite tbody td:first-child {
+    color: #075B56;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Village / quartier */
+
+.table-activite th:nth-child(4),
+.table-activite td:nth-child(4) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Date et statut */
+
+.table-activite th:nth-child(5),
+.table-activite td:nth-child(5),
+.table-activite th:nth-child(6),
+.table-activite td:nth-child(6) {
+    white-space: nowrap;
+}
+
+/* Survol */
+
+.table-activite tbody tr:hover {
+    background: #F5FAF9;
+}
+
+/* Message du tableau */
+
+.table-activite .table-message {
+    text-align: center;
+    padding: 25px;
+    color: #64748B;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETTES
+========================================= */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   RESPONSIVE - TELEPHONES
+========================================= */
+
+@media (max-width: 768px) {
+
+    .welcome-section {
+        margin: 20px 20px 0;
+        padding: 22px;
+    }
+
+    .welcome-section h2 {
+        font-size: 20px;
+    }
+
+    .welcome-section p {
+        font-size: 13px;
+    }
+
+    .welcome-icon {
+        font-size: 42px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .stat-details span {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .stat-details strong {
+        font-size: 26px;
+    }
+
+    .activite-desktop {
+        display: none !important;
+    }
+
+    .activite-mobile {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - PETITS TELEPHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .welcome-section {
+        margin: 15px 14px 0;
+        padding: 18px;
+    }
+
+    .welcome-section h2 {
+        font-size: 17px;
+    }
+
+    .welcome-icon {
+        font-size: 35px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-details span {
+        font-size: 12px;
+    }
+
+    .stat-details strong {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   ICONES LUCIDE - CARTES STATISTIQUES
+========================================= */
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.9;
+}

@@ -1,0 +1,893 @@
+/* =========================================
+   SNAPE AQUA AFRICA
+   DESIGN COMMUN
+========================================= */
+
+/* VARIABLES */
+
+:root {
+    --principal: #087E78;
+    --principal-fonce: #075B56;
+    --principal-clair: #EAF5F4;
+
+    --fond: #F4F7F8;
+    --blanc: #FFFFFF;
+
+    --texte: #263238;
+    --secondaire: #718096;
+    --bordure: #E4EAEC;
+
+    --menu-fonce: #073F4A;
+    --menu-milieu: #075B60;
+    --turquoise: #65E0D2;
+}
+
+/* =========================================
+   BASE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   STRUCTURE GENERALE
+========================================= */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+    min-height: 100vh;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   MENU LATERAL
+========================================= */
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+
+    height: 100vh;
+    height: 100dvh;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        180deg,
+        #073F4A 0%,
+        #075B60 55%,
+        #087E78 100%
+    );
+
+    color: var(--blanc);
+
+    box-shadow: 4px 0 20px rgba(15, 45, 55, 0.08);
+
+    transition: transform 0.3s ease;
+}
+
+/* IDENTITE DE L'ENTREPRISE */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 26px 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+
+    border-radius: 14px;
+
+    color: var(--turquoise);
+}
+
+.brand-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke-width: 1.8;
+}
+
+/* NOM SNAPE AQUA AFRICA */
+
+.sidebar-brand > div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+
+    color: var(--blanc);
+
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+}
+
+.sidebar-brand span {
+    display: block;
+
+    margin: 0;
+
+    color: var(--turquoise);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+    line-height: 1.1;
+}
+
+/* TITRE DU MENU */
+
+.sidebar-label {
+    padding: 28px 22px 13px;
+
+    color: #A9C8CA;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+
+    flex-shrink: 0;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 0 12px 20px;
+
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 47px;
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    color: #D8E9E9;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: background 0.2s ease, color 0.2s ease;
+
+    flex-shrink: 0;
+}
+
+.nav-link i,
+.nav-link svg {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+
+    color: #A9CDCD;
+
+    stroke-width: 1.8;
+
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.09);
+    color: var(--blanc);
+}
+
+.nav-link.active {
+    background: rgba(66,211,192,0.16);
+
+    color: var(--blanc);
+
+    font-weight: 700;
+
+    border: 1px solid rgba(101,224,210,0.20);
+}
+
+.nav-link.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: -1px;
+    top: 10px;
+    bottom: 10px;
+
+    width: 3px;
+
+    border-radius: 5px;
+
+    background: var(--turquoise);
+}
+
+.nav-link.active i,
+.nav-link.active svg {
+    color: var(--turquoise);
+}
+
+/* =========================================
+   PROFIL EN BAS DU MENU
+========================================= */
+
+.sidebar-footer {
+    padding: 19px 15px;
+
+    border-top: 1px solid rgba(255,255,255,0.13);
+
+    background: rgba(0,0,0,0.08);
+
+    flex-shrink: 0;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-bottom: 18px;
+}
+
+.profile-avatar {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #D7F5EF;
+    color: #075B60;
+
+    border-radius: 50%;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-info strong {
+    display: block;
+
+    color: var(--blanc);
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-info span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #A9CDCD;
+
+    font-size: 11px;
+}
+
+/* DECONNEXION */
+
+.btn-deconnexion {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+
+    border-radius: 9px;
+
+    color: #E5F2F2;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.btn-deconnexion svg {
+    width: 17px;
+    height: 17px;
+}
+
+.btn-deconnexion:hover {
+    background: rgba(220,75,75,0.18);
+    border-color: rgba(255,120,120,0.35);
+    color: var(--blanc);
+}
+
+/* =========================================
+   TOPBAR COMMUN
+   TOUTES LES PAGES
+========================================= */
+
+.topbar {
+    height: 64px;
+    min-height: 64px;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    padding: 0 22px;
+
+    background: var(--blanc);
+
+    border-bottom: 1px solid var(--bordure);
+
+    flex-shrink: 0;
+}
+
+/* BOUTON HAMBURGER */
+
+.btn-menu {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: var(--principal);
+    color: var(--blanc);
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 9px rgba(8,126,120,0.18);
+
+    transition: background 0.2s ease;
+}
+
+.btn-menu:hover {
+    background: var(--principal-fonce);
+}
+
+/* TITRE DU TOPBAR */
+
+.topbar-title {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    min-width: 0;
+}
+
+.topbar-title h1 {
+    margin: 0;
+
+    color: var(--texte);
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* ANCIEN INDICATEUR */
+
+.page-indicator {
+    display: none;
+}
+
+/* =========================================
+   CONTENU COMMUN
+========================================= */
+
+.section-dashboard {
+    padding: 30px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+
+    color: var(--texte);
+
+    font-size: 27px;
+}
+
+.section-heading p {
+    color: var(--secondaire);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PIED DE PAGE
+========================================= */
+
+.footer {
+    margin-top: auto;
+
+    padding: 20px;
+
+    color: var(--secondaire);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================
+   VOILE MOBILE
+========================================= */
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* =========================================
+   BARRES DE DEFILEMENT
+========================================= */
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+/* =========================================
+   ACCESSIBILITE
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #38BDB3;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   TABLETTES
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .nav-link i,
+    .nav-link svg {
+        width: 19px;
+        height: 19px;
+        min-width: 19px;
+    }
+}
+
+/* =========================================
+   TELEPHONES
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* MENU */
+
+    .sidebar {
+        width: 270px;
+        min-width: 270px;
+        max-width: 85vw;
+
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* CONTENU */
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* TOPBAR */
+
+    .topbar {
+        height: 60px;
+        min-height: 60px;
+
+        padding: 0 12px;
+
+        gap: 12px;
+    }
+
+    .btn-menu {
+        display: flex;
+
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+
+        flex-shrink: 0;
+    }
+
+    .topbar-title h1 {
+        font-size: 16px;
+    }
+
+    /* CONTENU */
+
+    .section-dashboard {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    /* VOILE */
+
+    .sidebar-overlay.active {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0,0,0,0.45);
+
+        z-index: 999;
+    }
+
+    /* PIED DE PAGE */
+
+    .footer {
+        padding: 20px 10px;
+    }
+}
+
+/* =========================================
+   PETITS TELEPHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .section-dashboard {
+        padding: 14px;
+    }
+
+    .topbar {
+        padding: 0 10px;
+        gap: 10px;
+    }
+
+    .topbar-title h1 {
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   TOPBAR FIXE - TOUTES LES PAGES
+========================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    flex-shrink: 0;
+    background: #FFFFFF;
+}
+
+/* =========================================
+   ACTIONS DE LA TOPBAR
+========================================= */
+
+.topbar {
+    justify-content: flex-start;
+    gap: 14px;
+}
+
+.topbar-title {
+    flex: 1;
+    overflow: hidden;
+}
+
+.topbar-title h1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* GROUPE DES 4 BOUTONS */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* BOUTONS */
+
+.btn-topbar {
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--bordure);
+    border-radius: 11px;
+
+    background: #FFFFFF;
+    color: #52666B;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* ICONES */
+
+.btn-topbar svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.9;
+}
+
+/* SURVOL */
+
+.btn-topbar:hover {
+    background: var(--principal-clair);
+    color: var(--principal);
+    border-color: rgba(8,126,120,0.25);
+    transform: translateY(-1px);
+}
+
+/* CLIC */
+
+.btn-topbar:active {
+    transform: scale(0.94);
+}
+
+/* FOCUS */
+
+.btn-topbar:focus-visible {
+    outline: 3px solid rgba(8,126,120,0.25);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   RESPONSIVE TOPBAR
+========================================= */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        gap: 9px;
+        padding: 0 12px;
+    }
+
+    .topbar-actions {
+        gap: 6px;
+    }
+
+    .btn-topbar {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        border-radius: 10px;
+    }
+
+    .btn-topbar svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .topbar-title {
+        flex: 1;
+    }
+}
+
+/* PETITS TELEPHONES */
+
+@media (max-width: 380px) {
+
+    .topbar {
+        gap: 6px;
+        padding: 0 8px;
+    }
+
+    .topbar-actions {
+        gap: 4px;
+    }
+
+    .btn-topbar {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 9px;
+    }
+
+    .btn-topbar svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .topbar-title h1 {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   INFOS-BULLES DES BOUTONS TOPBAR
+========================================= */
+
+.btn-topbar::after {
+    content: attr(title);
+
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+
+    transform: translate(-50%, -5px);
+
+    padding: 8px 11px;
+
+    background: #073F4A;
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    border-radius: 7px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    z-index: 2000;
+
+    transition: all 0.2s ease;
+}
+
+.btn-topbar:hover::after,
+.btn-topbar:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+/* PETITE FLECHE */
+
+.btn-topbar::before {
+    content: "";
+
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-width: 0 5px 6px;
+    border-style: solid;
+    border-color: transparent transparent #073F4A;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 2000;
+}
+
+.btn-topbar:hover::before,
+.btn-topbar:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* DESACTIVER LES INFOS-BULLES SUR MOBILE */
+
+@media (max-width: 768px) {
+    .btn-topbar::before,
+    .btn-topbar::after {
+        display: none;
+    }
+}

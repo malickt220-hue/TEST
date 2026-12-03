@@ -1,0 +1,238 @@
+/* =========================================
+   SNAPE AQUA AFRICA
+   SYSTEME CENTRAL DE DIALOGUES
+   ========================================= */
+
+.conteneur-dialogues {
+  position: relative;
+  z-index: 10000;
+}
+
+/* =========================================
+   FOND DU DIALOGUE
+   ========================================= */
+
+.fond-dialogue {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-sizing: border-box;
+  animation: apparitionFondDialogue 0.18s ease;
+}
+
+/* =========================================
+   FENETRE PRINCIPALE
+   ========================================= */
+
+.fenetre-dialogue {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px;
+  background: var(--blanc, #FFFFFF);
+  border: 1px solid var(--bordure, #E2E8F0);
+  border-radius: 16px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  text-align: center;
+  animation: apparitionFenetreDialogue 0.22s ease;
+}
+
+/* =========================================
+   ICONE
+   ========================================= */
+
+.dialogue-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+}
+
+.dialogue-icone svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2;
+}
+
+/* CONFIRMATION */
+
+.dialogue-confirmation .dialogue-icone {
+  background: #EAF5F4;
+  color: #087E78;
+}
+
+/* SUCCES */
+
+.dialogue-succes .dialogue-icone {
+  background: #E8F7EE;
+  color: #16803D;
+}
+
+/* ERREUR */
+
+.dialogue-erreur .dialogue-icone {
+  background: #FFF0F0;
+  color: #C62828;
+}
+
+/* AVERTISSEMENT */
+
+.dialogue-avertissement .dialogue-icone {
+  background: #FFF5E5;
+  color: #B76E00;
+}
+
+/* =========================================
+   TEXTE
+   ========================================= */
+
+.dialogue-contenu h2 {
+  margin: 0;
+  color: var(--texte, #263238);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dialogue-contenu p {
+  margin: 10px 0 0;
+  color: var(--secondaire, #718096);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BOUTONS
+   ========================================= */
+
+.dialogue-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.dialogue-btn-annuler,
+.dialogue-btn-confirmer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dialogue-btn-annuler {
+  background: var(--blanc, #FFFFFF);
+  color: var(--texte, #263238);
+  border: 1px solid var(--bordure, #E2E8F0);
+}
+
+.dialogue-btn-annuler:hover {
+  background: var(--fond, #F3F7F8);
+}
+
+.dialogue-btn-confirmer {
+  background: var(--principal, #087E78);
+  color: #FFFFFF;
+  border: 1px solid var(--principal, #087E78);
+}
+
+.dialogue-btn-confirmer:hover {
+  background: var(--principal-fonce, #075B56);
+  border-color: var(--principal-fonce, #075B56);
+}
+
+.dialogue-btn-annuler:focus-visible,
+.dialogue-btn-confirmer:focus-visible {
+  outline: 3px solid rgba(8, 126, 120, 0.2);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes apparitionFondDialogue {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apparitionFenetreDialogue {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TELEPHONES
+   ========================================= */
+
+@media (max-width: 480px) {
+  .fond-dialogue {
+    padding: 18px;
+  }
+
+  .fenetre-dialogue {
+    max-width: 360px;
+    padding: 25px 20px;
+    border-radius: 14px;
+  }
+
+  .dialogue-contenu h2 {
+    font-size: 17px;
+  }
+
+  .dialogue-contenu p {
+    font-size: 13px;
+  }
+
+  .dialogue-actions {
+    gap: 8px;
+  }
+
+  .dialogue-btn-annuler,
+  .dialogue-btn-confirmer {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITE
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .fond-dialogue,
+  .fenetre-dialogue {
+    animation: none;
+  }
+}

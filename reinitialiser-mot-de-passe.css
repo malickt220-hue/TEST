@@ -1,0 +1,380 @@
+/* =========================================
+RESET GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+html {
+width: 100%;
+min-height: 100%;
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #f2f7f7;
+min-height: 100vh;
+min-height: 100dvh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 30px 20px;
+color: #263238;
+}
+
+/* =========================================
+CONTENEUR PRINCIPAL
+========================================= */
+
+.container {
+width: 100%;
+max-width: 440px;
+margin: auto;
+}
+
+/* =========================================
+IDENTITE SNAPE AQUA AFRICA
+========================================= */
+
+.logo {
+text-align: center;
+margin-bottom: 28px;
+}
+
+.logo-icon {
+width: 65px;
+height: 65px;
+background: linear-gradient(135deg, #13A9A0, #075B56);
+color: white;
+border-radius: 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 25px;
+font-weight: bold;
+margin: 0 auto 12px;
+}
+
+.logo h1 {
+font-size: 23px;
+color: #087E78;
+margin-bottom: 6px;
+font-weight: 800;
+}
+
+.logo p {
+font-size: 13px;
+color: #718096;
+line-height: 1.5;
+}
+
+/* =========================================
+CARTE PRINCIPALE
+========================================= */
+
+.login-card {
+width: 100%;
+background: white;
+padding: 32px 28px;
+border-radius: 18px;
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+border: 1px solid #edf2f2;
+}
+
+.login-card h2 {
+font-size: 22px;
+margin-bottom: 12px;
+color: #263238;
+line-height: 1.35;
+}
+
+.description {
+font-size: 14px;
+line-height: 1.7;
+color: #718096;
+margin-bottom: 26px;
+}
+
+/* =========================================
+FORMULAIRE
+========================================= */
+
+.form-group {
+margin-bottom: 20px;
+}
+
+.form-group label {
+display: block;
+font-size: 14px;
+font-weight: 600;
+margin-bottom: 9px;
+color: #344444;
+}
+
+.form-group input {
+display: block;
+width: 100%;
+min-height: 50px;
+padding: 13px 15px;
+border: 1px solid #dce5e5;
+border-radius: 10px;
+background: #ffffff;
+color: #263238;
+font-family: inherit;
+font-size: 16px;
+line-height: 1.5;
+outline: none;
+transition: border-color 0.2s, box-shadow 0.2s;
+appearance: none;
+-webkit-appearance: none;
+-webkit-text-size-adjust: 100%;
+}
+
+.form-group input::placeholder {
+color: #a0aaaa;
+opacity: 1;
+}
+
+.form-group input:focus {
+border-color: #087E78;
+box-shadow: 0 0 0 3px rgba(8, 126, 120, 0.10);
+}
+
+/* =========================================
+BOUTON PRINCIPAL
+========================================= */
+
+button {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+min-height: 50px;
+padding: 14px 18px;
+border: none;
+border-radius: 10px;
+background: #087E78;
+color: white;
+font-family: inherit;
+font-size: 15px;
+font-weight: 700;
+line-height: 1.5;
+text-align: center;
+cursor: pointer;
+transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+background: #06645f;
+}
+
+button:active {
+transform: scale(0.99);
+}
+
+button:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+transform: none;
+}
+
+/* =========================================
+MESSAGES
+========================================= */
+
+#message {
+display: none;
+padding: 13px 14px;
+margin: 0 0 18px;
+border-radius: 9px;
+font-size: 13px;
+line-height: 1.6;
+overflow-wrap: anywhere;
+}
+
+#message.success {
+display: block;
+background: #e7f7ed;
+color: #18743b;
+border: 1px solid #c9ecd5;
+}
+
+#message.error {
+display: block;
+background: #fdecec;
+color: #b42318;
+border: 1px solid #f5cccc;
+}
+
+/* =========================================
+ETAT DE RECUPERATION
+========================================= */
+
+#etatRecuperation {
+padding: 13px 14px;
+border-radius: 9px;
+background: #f0f5f5;
+color: #526565;
+font-size: 13px;
+line-height: 1.6;
+margin-bottom: 20px;
+}
+
+/* =========================================
+LIEN RETOUR
+========================================= */
+
+.register-link {
+margin-top: 24px;
+text-align: center;
+}
+
+.register-link a,
+.back-link {
+display: inline-block;
+color: #087E78;
+text-decoration: none;
+font-size: 14px;
+font-weight: 600;
+transition: color 0.2s;
+}
+
+.register-link a:hover,
+.back-link:hover {
+color: #075B56;
+text-decoration: underline;
+}
+
+.back-link {
+display: block;
+text-align: center;
+margin-top: 22px;
+}
+
+/* =========================================
+PIED DE PAGE
+========================================= */
+
+footer {
+text-align: center;
+margin-top: 28px;
+font-size: 12px;
+color: #879797;
+line-height: 1.6;
+}
+
+/* =========================================
+TABLETTES
+========================================= */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+
+body {
+    padding: 40px 30px;
+}
+.container {
+    max-width: 460px;
+}
+.login-card {
+    padding: 36px 32px;
+}
+.logo h1 {
+    font-size: 25px;
+}
+
+}
+
+/* =========================================
+TELEPHONES
+========================================= */
+
+@media (max-width: 599px) {
+
+body {
+    padding: 24px 16px;
+    align-items: center;
+}
+.container {
+    max-width: 100%;
+}
+.logo {
+    margin-bottom: 22px;
+}
+.logo-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    font-size: 22px;
+}
+.logo h1 {
+    font-size: 21px;
+}
+.logo p {
+    font-size: 12px;
+}
+.login-card {
+    padding: 27px 21px;
+    border-radius: 15px;
+}
+.login-card h2 {
+    font-size: 20px;
+}
+.description {
+    font-size: 13px;
+    margin-bottom: 23px;
+}
+.form-group input {
+    min-height: 50px;
+    font-size: 16px !important;
+}
+button {
+    min-height: 50px;
+    font-size: 14px;
+}
+footer {
+    margin-top: 22px;
+}
+
+}
+
+/* =========================================
+PETITS TELEPHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+body {
+    padding: 20px 12px;
+}
+.login-card {
+    padding: 23px 17px;
+}
+.logo h1 {
+    font-size: 19px;
+}
+.login-card h2 {
+    font-size: 19px;
+}
+
+}
+
+/* =========================================
+ACCESSIBILITE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+*,
+*::before,
+*::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+}
+
+}

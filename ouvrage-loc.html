@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075B56">
+<title>Localités | SNAPE AQUA AFRICA</title>
+<link rel="stylesheet" href="enqueteur-design.css">
+<link rel="stylesheet" href="ouvrage-loc.css">
+</head>
+<body>
+<div class="dashboard">
+<!-- MENU LATERAL COMMUN -->
+<div id="menuEnqueteurContainer"></div>
+<!-- VOILE MOBILE -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- CONTENU PRINCIPAL -->
+<main class="main-content">
+    <!-- BARRE SUPERIEURE -->
+    <header class="topbar">
+        <button
+            id="btnMenu"
+            class="btn-menu"
+            aria-label="Ouvrir le menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            type="button">
+            ☰
+        </button>
+        <div class="topbar-title">
+            <h1>Localités</h1>
+        </div>
+    </header>
+    <!-- BARRE D'ACTION -->
+    <div class="barre-action">
+        <button
+            type="button"
+            class="btn-nouvelle-localite">
+            <span class="icone-plus">+</span>
+            <span>Nouvelle localité</span>
+        </button>
+    </div>
+    <!-- CONTENU -->
+    <section class="section-dashboard">
+        <div class="section-heading">
+            <p>
+                Consultez et gérez les localités recensées dans les différentes régions.
+            </p>
+        </div>
+       <!-- STATISTIQUES -->
+<section class="statistiques">
+<article class="carte-stat">
+    <span>Total des fiches</span>
+    <strong id="totalFiches">0</strong>
+</article>
+<article class="carte-stat">
+    <span>Brouillons</span>
+    <strong id="fichesBrouillons">0</strong>
+</article>
+<article class="carte-stat">
+    <span>Soumises</span>
+    <strong id="fichesSoumises">0</strong>
+</article>
+<article class="carte-stat">
+    <span>Validées</span>
+    <strong id="fichesValidees">0</strong>
+</article>
+<article class="carte-stat">
+    <span>Rejetées</span>
+    <strong id="fichesRejetees">0</strong>
+</article>
+</section>
+        <!-- LISTE DES LOCALITES -->
+        <section class="liste-fiches">
+            <div class="liste-entete">
+                <div>
+                    <h3>Liste des ouvrages localités</h3>
+                    <p>
+                        Retrouvez l'ensemble des ouvrages localités enregistrées.
+                    </p>
+                </div>
+            </div>
+      <!-- RECHERCHE -->
+<div class="recherche">
+<input
+    type="search"
+    id="rechercheLocalite"
+    placeholder="Rechercher un nom, une commune, un district ou une préfecture..."
+    autocomplete="off">
+<select id="filtreStatut">
+    <option value="">Tous les statuts</option>
+    <option value="brouillon">Brouillons</option>
+    <option value="soumise">Soumises</option>
+    <option value="validee">Validées</option>
+    <option value="rejetee">Rejetées</option>
+</select>
+</div>
+            <!-- MESSAGE -->
+            <p
+                id="messageChargement"
+                role="status"
+                aria-live="polite">
+                Chargement des localités...
+            </p>
+            <!-- TABLEAU -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Nom de la localité</th>
+                            <th>Région</th>
+                            <th>Préfecture</th>
+                            <th>Commune</th>
+                            <th>Date d'enregistrement</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listeLocalites">
+                    </tbody>
+                </table>
+            </div>
+            <!-- MESSAGE VIDE -->
+            <div id="messageVide" class="message-vide" hidden>
+                <strong>Aucune localité trouvée</strong>
+                <p>
+                    Les localités enregistrées apparaîtront ici.
+                </p>
+            </div>
+        </section>
+    </section>
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        © 2026 SNAPE AQUA AFRICA — Tous droits réservés.
+    </footer>
+</main>
+</div>
+<!-- FENETRE DE CONSULTATION -->
+<div id="fenetreLocalite" class="fenetre-modal" hidden>
+<div class="contenu-modal">
+    <div class="entete-modal">
+        <div>
+            <h2>Détails de la localité</h2>
+            <p>
+                Informations de la localité - SNAPE AQUA AFRICA
+            </p>
+        </div>
+        <button
+            id="fermerLocalite"
+            class="btnFermer"
+            type="button"
+            aria-label="Fermer les détails">
+            &times;
+        </button>
+    </div>
+    <div id="detailsLocalite">
+        Chargement des informations...
+    </div>
+</div>
+</div>
+<!-- ICONES LUCIDE -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- CHARGEMENT DU MENU COMMUN -->
+<script type="module" src="menu-enqueteur.js"></script>
+<!-- JAVASCRIPT A CREER APRES SUPABASE -->
+</body>
+</html>

@@ -1,0 +1,488 @@
+/* =========================================
+   SNAPE AQUA AFRICA
+   PAGE D'INSCRIPTION
+   ========================================= */
+
+:root {
+  --principal: #087E78;
+  --principal-fonce: #075B56;
+  --principal-clair: #EAF5F4;
+  --blanc: #FFFFFF;
+  --texte: #263238;
+  --secondaire: #718096;
+  --bordure: #E2E8ED;
+  --erreur: #DC3545;
+  --succes: #16865B;
+}
+
+/* =========================================
+   RESET
+   ========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: 'Inter', Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.09), transparent 35%),
+    radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.07), transparent 35%),
+    linear-gradient(135deg, #087E78 0%, #075B56 55%, #064B47 100%);
+  background-attachment: fixed;
+  color: var(--texte);
+}
+
+/* =========================================
+   CONTENEUR PRINCIPAL
+   ========================================= */
+
+.page-inscription {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.inscription-wrapper {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* =========================================
+   LOGO SNAPE AQUA AFRICA
+   ========================================= */
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo-symbole {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 13px;
+  background: var(--blanc);
+  border-radius: 21px;
+  box-shadow: 0 8px 25px rgba(7, 91, 86, 0.12);
+}
+
+.logo-symbole svg {
+  width: 45px;
+  height: 45px;
+}
+
+.logo-texte h1 {
+  color: var(--blanc);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.logo-texte span {
+  display: block;
+  margin-top: 5px;
+  padding-left: 7px;
+  color: #C8EFEB;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 7px;
+}
+
+.logo > p {
+  margin-top: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  text-align: center;
+}
+
+/* =========================================
+   CARTE D'INSCRIPTION
+   ========================================= */
+
+.inscription-card {
+  width: 100%;
+  padding: 34px;
+  background: var(--blanc);
+  border: 1px solid rgba(226, 232, 237, 0.9);
+  border-radius: 18px;
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.13),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================================
+   EN-TETE
+   ========================================= */
+
+.card-header {
+  margin-bottom: 25px;
+}
+
+.card-indicator {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 7px 11px;
+  color: var(--principal);
+  background: var(--principal-clair);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card-header h2 {
+  margin-bottom: 8px;
+  color: var(--texte);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.description {
+  color: var(--secondaire);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORMULAIRE
+   ========================================= */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #37474F;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   CHAMPS ET ICONES
+   ========================================= */
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: #FAFCFC;
+  border: 1px solid var(--bordure);
+  border-radius: 9px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input-container:focus-within {
+  background: var(--blanc);
+  border-color: var(--principal);
+  box-shadow: 0 0 0 3px rgba(8, 126, 120, 0.09);
+}
+
+.input-container > svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 14px;
+  flex-shrink: 0;
+  color: #82949A;
+  stroke-width: 1.8;
+}
+
+.input-container input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 13px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--texte);
+  font-family: inherit;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input-container input::placeholder {
+  color: #A0ADB4;
+  font-size: 13px;
+}
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+
+#message {
+  min-height: 0;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#message:empty {
+  display: none;
+}
+
+#message.error {
+  color: var(--erreur);
+}
+
+#message.success {
+  color: var(--succes);
+}
+
+/* =========================================
+   BOUTON INSCRIPTION
+   ========================================= */
+
+.btn-inscription {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--principal), var(--principal-fonce));
+  color: var(--blanc);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(8, 126, 120, 0.19);
+  transition: transform 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-inscription svg {
+  width: 17px;
+  height: 17px;
+}
+
+.btn-inscription:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(8, 126, 120, 0.24);
+}
+
+.btn-inscription:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LIEN CONNEXION
+   ========================================= */
+
+.login-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #EDF0F2;
+  text-align: center;
+}
+
+.login-link span {
+  color: var(--secondaire);
+  font-size: 12px;
+}
+
+.login-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--principal);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  color: var(--principal-fonce);
+}
+
+.login-link a svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* =========================================
+   PIED DE PAGE
+   ========================================= */
+
+.footer {
+  margin-top: 27px;
+  text-align: center;
+}
+
+.footer-line {
+  width: 45px;
+  height: 3px;
+  margin: 0 auto 14px;
+  border-radius: 5px;
+  background: #C8EFEB;
+}
+
+.footer p {
+  color: var(--blanc);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.footer span {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 10px;
+}
+
+/* =========================================
+   TABLETTES
+   ========================================= */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .page-inscription {
+    padding: 35px 24px;
+  }
+
+  .inscription-wrapper {
+    max-width: 460px;
+  }
+
+  .inscription-card {
+    padding: 32px;
+  }
+}
+
+/* =========================================
+   TELEPHONES
+   ========================================= */
+
+@media (max-width: 599px) {
+  .page-inscription {
+    align-items: flex-start;
+    padding: 30px 16px 24px;
+  }
+
+  .logo {
+    margin-bottom: 24px;
+  }
+
+  .logo-symbole {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+  }
+
+  .logo-symbole svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-texte h1 {
+    font-size: 24px;
+  }
+
+  .logo-texte span {
+    font-size: 12px;
+    letter-spacing: 6px;
+  }
+
+  .logo > p {
+    max-width: 290px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .inscription-card {
+    padding: 27px 21px;
+    border-radius: 15px;
+  }
+
+  .card-header h2 {
+    font-size: 23px;
+  }
+
+  .footer {
+    margin-top: 23px;
+  }
+}
+
+/* =========================================
+   PETITS TELEPHONES
+   ========================================= */
+
+@media (max-width: 360px) {
+  .page-inscription {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .inscription-card {
+    padding: 23px 17px;
+  }
+
+  .logo-texte h1 {
+    font-size: 22px;
+    letter-spacing: 1.5px;
+  }
+
+  .login-link {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   ANTI-ZOOM IPHONE
+   ========================================= */
+
+input,
+select,
+textarea {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* =========================================
+   ACCESSIBILITE
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

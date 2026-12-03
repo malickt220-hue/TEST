@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087E78">
+    <title>Mot de passe oublié | SNAPE AQUA AFRICA</title>
+    <link rel="stylesheet" href="mot-de-passe-oublie.css">
+</head>
+<body>
+    <main class="container">
+        <header class="logo">
+            <div class="logo-icon">SA</div>
+            <h1>SNAPE AQUA AFRICA</h1>
+            <p>Plateforme de recensement des forages</p>
+        </header>
+        <section class="login-card">
+            <h2>Mot de passe oublié ?</h2>
+            <p class="description">
+                Indiquez votre adresse e-mail.
+                Nous vous enverrons un lien pour réinitialiser votre mot de passe.
+            </p>
+            <form id="formRecuperation">
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Votre adresse e-mail"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+                <p id="message" role="alert" aria-live="polite"></p>
+                <button type="submit" id="btnEnvoyer">
+                    Envoyer le lien de récupération
+                </button>
+            </form>
+            <div class="register-link">
+                <a href="connexion.html">
+                    Retour à la connexion
+                </a>
+            </div>
+        </section>
+        <footer>
+            © 2026 SNAPE AQUA AFRICA
+        </footer>
+    </main>
+    <script type="module" src="mot-de-passe-oublie.js"></script>
+</body>
+</html>

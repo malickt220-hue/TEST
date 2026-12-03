@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075B56">
+    <title>Ouvrage AEP | SNAPE AQUA AFRICA</title>
+    <!-- DESIGN COMMUN -->
+    <link rel="stylesheet" href="enqueteur-design.css">
+    <!-- CSS SPECIFIQUE AEP -->
+    <link rel="stylesheet" href="Ouvrage-aep.css">
+</head>
+<body>
+<div class="dashboard">
+    <!-- ==================================
+         MENU LATERAL
+    ================================== -->
+    <div id="menuEnqueteurContainer"></div>
+    <!-- VOILE MOBILE -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <!-- ==================================
+         CONTENU PRINCIPAL
+    ================================== -->
+    <main class="main-content">
+        <!-- BARRE SUPERIEURE -->
+        <header class="topbar">
+            <button
+                id="btnMenu"
+                class="btn-menu"
+                aria-label="Ouvrir le menu"
+                aria-controls="sidebar"
+                aria-expanded="false"
+                type="button">
+                ☰
+            </button>
+            <div class="topbar-title">
+                <span class="page-indicator">
+                    ESPACE ENQUÊTEUR
+                </span>
+                <h1>Ouvrage AEP</h1>
+            </div>
+        </header>
+        <!-- ==================================
+             BARRE D'ACTION
+        ================================== -->
+        <div class="barre-action">
+            <a href="forage.html" class="btn-nouveau-forage">
+                <span class="icone-plus">+</span>
+                <span>Nouvel ouvrage AEP</span>
+            </a>
+        </div>
+        <!-- ==================================
+             CONTENU
+        ================================== -->
+        <section class="section-dashboard">
+            <!-- TITRE ET DESCRIPTION -->
+            <div class="section-heading">
+                <p>
+                    Consultez et gérez les données collectées
+                    sur les ouvrages AEP.
+                </p>
+            </div>
+            <!-- ==================================
+                 STATISTIQUES
+            ================================== -->
+            <section class="statistiques">
+                <article class="carte-stat">
+                    <span>Total des fiches</span>
+                    <strong id="totalFiches">0</strong>
+                </article>
+                <article class="carte-stat">
+                    <span>Brouillons</span>
+                    <strong id="fichesBrouillons">0</strong>
+                </article>
+                <article class="carte-stat">
+                    <span>Soumises</span>
+                    <strong id="fichesSoumises">0</strong>
+                </article>
+                <article class="carte-stat">
+                    <span>Validées</span>
+                    <strong id="fichesValidees">0</strong>
+                </article>
+                <article class="carte-stat">
+                    <span>Rejetées</span>
+                    <strong id="fichesRejetees">0</strong>
+                </article>
+            </section>
+            <!-- ==================================
+                 LISTE DES FICHES
+            ================================== -->
+            <section class="liste-fiches">
+                <div class="liste-entete">
+                    <div>
+                        <h3>Liste des ouvrages AEP recensés</h3>
+                        <p>
+                            Retrouvez l'ensemble de vos fiches
+                            de recensement.
+                        </p>
+                    </div>
+                </div>
+                <!-- RECHERCHE ET FILTRE -->
+                <div class="recherche">
+                    <input
+                        type="search"
+                        id="rechercheFiche"
+                        placeholder="Rechercher un village, district ou préfecture..."
+                        autocomplete="off">
+                    <select id="filtreStatut">
+                        <option value="">Tous les statuts</option>
+                        <option value="soumis">Soumises</option>
+                        <option value="valide">Validées</option>
+                        <option value="rejete">Rejetées</option>
+                        <option value="brouillon">Brouillons</option>
+                    </select>
+                </div>
+                <!-- MESSAGE DE CHARGEMENT -->
+                <p
+                    id="messageChargement"
+                    role="status"
+                    aria-live="polite">
+                    Chargement des fiches...
+                </p>
+                <!-- ==================================
+                     TABLEAU
+                ================================== -->
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Fiche</th>
+                                <th>Date</th>
+                                <th>Enquêteur</th>
+                                <th>Préfecture</th>
+                                <th>Commune</th>
+                                <th>Village / Quartier</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listeForages">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+        <!-- ==================================
+             PIED DE PAGE
+        ================================== -->
+        <footer class="footer">
+            © 2026 SNAPE AQUA AFRICA — Tous droits réservés.
+        </footer>
+    </main>
+</div>
+<!-- ==================================
+     FENETRE DE CONSULTATION
+================================== -->
+<div id="fenetreFiche" class="fenetre-modal">
+    <div class="contenu-modal">
+        <div class="entete-modal">
+            <div>
+                <h2>Détails de l'ouvrage AEP</h2>
+                <p>
+                    Fiche de recensement SNAPE AQUA AFRICA
+                </p>
+            </div>
+            <button
+                id="fermerFiche"
+                class="btnFermer"
+                type="button"
+                aria-label="Fermer la fiche">
+                &times;
+            </button>
+        </div>
+        <div id="detailsFiche">
+            Chargement des informations...
+        </div>
+    </div>
+</div>
+<!-- ==================================
+     JAVASCRIPT
+================================== -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script type="module" src="menu-enqueteur.js"></script>
+
+<script type="module" src="fiches.js"></script>
+</body>
+</html>

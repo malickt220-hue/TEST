@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087E78">
+    <title>Nouvelle fiche de forage | SNAPE AQUA AFRICA</title>
+    <link rel="stylesheet" href="forage.css">
+</head>
+<body>
+<div class="dashboard">
+<!-- CONTENU PRINCIPAL -->
+<main class="main-content">
+    <!-- EN-TETE -->
+    <header class="topbar">
+        <div class="topbar-info">
+            <span class="page-label">RECENSEMENT HYDRAULIQUE</span>
+            <h1>Nouvelle fiche de forage</h1>
+            <p>Collecte des informations relatives à l'ouvrage hydraulique.</p>
+        </div>
+        <button type="button" id="btnQuitter" class="btn-quitter">
+            ← Quitter le formulaire
+        </button>
+    </header>
+    <!-- BARRE DE PROGRESSION -->
+    <div class="progress-card">
+        <div class="progress-information">
+            <div>
+                <strong id="progressionTexte">Étape 1 sur 9</strong>
+                <span id="progressionNom">Identification</span>
+            </div>
+            <span id="progressionPourcentage">11 %</span>
+        </div>
+        <div class="progress-track">
+            <div id="progressionBarre" class="progress-fill"></div>
+        </div>
+    </div>
+    <!-- STRUCTURE DU FORMULAIRE -->
+    <div class="form-layout">
+        <!-- NAVIGATION DES ETAPES -->
+        <aside class="steps-sidebar">
+            <div class="steps-heading">
+                <h2>Rubriques</h2>
+                <p>Progression du recensement</p>
+            </div>
+            <nav class="steps-navigation">
+                <button type="button" class="step-link active" data-step-target="0">
+                    <span class="step-number">01</span>
+                    <span class="step-label">Identification</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="1">
+                    <span class="step-number">02</span>
+                    <span class="step-label">Situation administrative</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="2">
+                    <span class="step-number">03</span>
+                    <span class="step-label">Coordonnées GPS</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="3">
+                    <span class="step-number">04</span>
+                    <span class="step-label">Identification du forage</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="4">
+                    <span class="step-number">05</span>
+                    <span class="step-label">État de l'ouvrage</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="5">
+                    <span class="step-number">06</span>
+                    <span class="step-label">Superstructure</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="6">
+                    <span class="step-number">07</span>
+                    <span class="step-label">Qualité de l'eau</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="7">
+                    <span class="step-number">08</span>
+                    <span class="step-label">Gestion et maintenance</span>
+                </button>
+                <button type="button" class="step-link" data-step-target="8">
+                    <span class="step-number">09</span>
+                    <span class="step-label">Satisfaction</span>
+                </button>
+            </nav>
+        </aside>
+        <!-- FORMULAIRE -->
+        <div class="form-container">
+            <form id="formulaireForage">
+                <!-- 1. IDENTIFICATION -->
+                <section class="form-section active" data-step="0">
+                    <div class="section-heading">
+                        <span class="section-number">01</span>
+                        <div>
+                            <h2>Identification</h2>
+                            <p>Informations générales sur le recensement.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="numero_fiche">Numéro de fiche</label>
+                            <input type="text" id="numero_fiche" readonly placeholder="Généré automatiquement">
+                        </div>
+                        <div class="form-group">
+                            <label for="nom_enqueteur">Nom de l'enquêteur</label>
+                            <input type="text" id="nom_enqueteur" readonly>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="date_recensement">Date de recensement <span class="required">*</span></label>
+                            <input type="date" id="date_recensement" name="date_recensement" required>
+                        </div>
+                    </div>
+                </section>
+                <!-- 2. SITUATION ADMINISTRATIVE -->
+                <section class="form-section" data-step="1">
+                    <div class="section-heading">
+                        <span class="section-number">02</span>
+                        <div>
+                            <h2>Situation administrative</h2>
+                            <p>Localisation administrative de l'ouvrage.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="region_id">Région <span class="required">*</span></label>
+                            <select id="region_id" name="region_id" required>
+                                <option value="">Choisir une région</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prefecture_id">Préfecture <span class="required">*</span></label>
+                            <select id="prefecture_id" name="prefecture_id" required disabled>
+                                <option value="">Choisir une préfecture</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="commune_id">Commune <span class="required">*</span></label>
+                            <select id="commune_id" name="commune_id" required disabled>
+                                <option value="">Choisir une commune</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District</label>
+                            <input type="text" id="district" name="district" placeholder="Nom du district">
+                        </div>
+                        <div class="form-group">
+                            <label for="village_quartier">Village / Quartier</label>
+                            <input type="text" id="village_quartier" name="village_quartier" placeholder="Nom du village ou quartier">
+                        </div>
+                        <div class="form-group">
+                            <label for="localite">Localité</label>
+                            <input type="text" id="localite" name="localite" placeholder="Préciser la localité">
+                        </div>
+                    </div>
+                </section>
+                <!-- 3. COORDONNEES GPS -->
+                <section class="form-section" data-step="2">
+                    <div class="section-heading">
+                        <span class="section-number">03</span>
+                        <div>
+                            <h2>Coordonnées GPS</h2>
+                            <p>Position géographique exacte de l'ouvrage.</p>
+                        </div>
+                    </div>
+                    <div class="gps-information">
+                        <strong>Localisation géographique</strong>
+                        <p>Activez la localisation de votre appareil pour capturer les coordonnées du forage.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="latitude">Latitude</label>
+                            <input type="number" step="any" id="latitude" name="latitude" placeholder="Ex. 9.5370">
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">Longitude</label>
+                            <input type="number" step="any" id="longitude" name="longitude" placeholder="Ex. -13.6785">
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="button" id="btnGPS" class="btn-gps">
+                                Capturer ma position GPS
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <!-- 4. IDENTIFICATION DU FORAGE -->
+                <section class="form-section" data-step="3">
+                    <div class="section-heading">
+                        <span class="section-number">04</span>
+                        <div>
+                            <h2>Identification du forage</h2>
+                            <p>Marquage et historique de réalisation de l'ouvrage.</p>
+                        </div>
+                    </div>
+                    <div class="subsection-heading">
+                        <h3>Marquage</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="lieu_marquage">Lieu du marquage</label>
+                            <input type="text" id="lieu_marquage" name="lieu_marquage">
+                        </div>
+                        <div class="form-group">
+                            <label for="inscription">Inscription</label>
+                            <input type="text" id="inscription" name="inscription">
+                        </div>
+                    </div>
+                    <div class="subsection-heading">
+                        <h3>Historique de réalisation</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="projet_realisation">Projet ayant réalisé</label>
+                            <input type="text" id="projet_realisation" name="projet_realisation">
+                        </div>
+                        <div class="form-group">
+                            <label for="annee_realisation">Année de réalisation</label>
+                            <input type="number" id="annee_realisation" name="annee_realisation">
+                        </div>
+                        <div class="form-group">
+                            <label for="projet_rehabilitation">Projet ayant réhabilité</label>
+                            <input type="text" id="projet_rehabilitation" name="projet_rehabilitation">
+                        </div>
+                        <div class="form-group">
+                            <label for="annee_rehabilitation">Année de réhabilitation</label>
+                            <input type="number" id="annee_rehabilitation" name="annee_rehabilitation">
+                        </div>
+                    </div>
+                </section>
+                <!-- 5. ETAT DE L'OUVRAGE -->
+                <section class="form-section" data-step="4">
+                    <div class="section-heading">
+                        <span class="section-number">05</span>
+                        <div>
+                            <h2>État de l'ouvrage</h2>
+                            <p>Informations sur l'utilisation et les équipements du forage.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="utilise">Forage utilisé ?</label>
+                            <select id="utilise" name="utilise">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="motif_non_utilisation">Motif de non-utilisation</label>
+                            <input type="text" id="motif_non_utilisation" name="motif_non_utilisation">
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre_menages">Nombre de ménages</label>
+                            <input type="number" id="nombre_menages" name="nombre_menages">
+                        </div>
+                        <div class="form-group">
+                            <label for="usage_principal">Usage principal</label>
+                            <select id="usage_principal" name="usage_principal">
+                                <option value="">Choisir</option>
+                                <option value="AEP">AEP</option>
+                                <option value="LAV">LAV</option>
+                                <option value="IRR">IRR</option>
+                                <option value="AUT">AUT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pompe_marque">Marque de la pompe</label>
+                            <input type="text" id="pompe_marque" name="pompe_marque">
+                        </div>
+                        <div class="form-group">
+                            <label for="pompe_modele">Modèle de la pompe</label>
+                            <input type="text" id="pompe_modele" name="pompe_modele">
+                        </div>
+                        <div class="form-group">
+                            <label for="pompe_annee">Année de la pompe</label>
+                            <input type="number" id="pompe_annee" name="pompe_annee">
+                        </div>
+                        <div class="form-group">
+                            <label for="deferriseur_present">Déferriseur présent ?</label>
+                            <select id="deferriseur_present" name="deferriseur_present">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="deferriseur_etat">État du déferriseur</label>
+                            <input type="text" id="deferriseur_etat" name="deferriseur_etat">
+                        </div>
+                    </div>
+                </section>
+                <!-- 6. SUPERSTRUCTURE -->
+                <section class="form-section" data-step="5">
+                    <div class="section-heading">
+                        <span class="section-number">06</span>
+                        <div>
+                            <h2>État de la superstructure</h2>
+                            <p>Évaluation des aménagements et protections de l'ouvrage.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="margelle_anti_bourbier">Margelle et anti-bourbier</label>
+                            <select id="margelle_anti_bourbier" name="margelle_anti_bourbier">
+                                <option value="">Choisir</option>
+                                <option value="Bon">Bon</option>
+                                <option value="Mauvais">Mauvais</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="drainage_puits_perdu">Drainage et puits perdu</label>
+                            <select id="drainage_puits_perdu" name="drainage_puits_perdu">
+                                <option value="">Choisir</option>
+                                <option value="Bon">Bon</option>
+                                <option value="Mauvais">Mauvais</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cloture">Clôture</label>
+                            <select id="cloture" name="cloture">
+                                <option value="">Choisir</option>
+                                <option value="Oui">Oui</option>
+                                <option value="Non">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="etat_cloture">État de la clôture</label>
+                            <select id="etat_cloture" name="etat_cloture">
+                                <option value="">Choisir</option>
+                                <option value="Bon">Bon</option>
+                                <option value="Mauvais">Mauvais</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+                <!-- 7. QUALITE DE L'EAU -->
+                <section class="form-section" data-step="6">
+                    <div class="section-heading">
+                        <span class="section-number">07</span>
+                        <div>
+                            <h2>Qualité de l'eau</h2>
+                            <p>Observation visuelle et olfactive de l'eau.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="couleur_eau">Couleur de l'eau</label>
+                            <select id="couleur_eau" name="couleur_eau">
+                                <option value="">Choisir</option>
+                                <option value="Oui">Anormale</option>
+                                <option value="Non">Normale</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="odeur_eau">Odeur de l'eau</label>
+                            <select id="odeur_eau" name="odeur_eau">
+                                <option value="">Choisir</option>
+                                <option value="Oui">Présence d'une odeur</option>
+                                <option value="Non">Aucune odeur</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="source_pollution">Source de pollution évidente</label>
+                            <select id="source_pollution" name="source_pollution">
+                                <option value="">Choisir</option>
+                                <option value="Oui">Oui</option>
+                                <option value="Non">Non</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+                <!-- 8. GESTION ET MAINTENANCE -->
+                <section class="form-section" data-step="7">
+                    <div class="section-heading">
+                        <span class="section-number">08</span>
+                        <div>
+                            <h2>Gestion et maintenance</h2>
+                            <p>Organisation, contributions et entretien de l'ouvrage.</p>
+                        </div>
+                    </div>
+                    <div class="subsection-heading">
+                        <h3>Organisation de la gestion</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="type_gestion">Type de gestion</label>
+                            <input type="text" id="type_gestion" name="type_gestion">
+                        </div>
+                        <div class="form-group">
+                            <label for="comite_gestion">Comité de gestion présent ?</label>
+                            <select id="comite_gestion" name="comite_gestion">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre_membres_comite">Nombre de membres du comité</label>
+                            <input type="number" id="nombre_membres_comite" name="nombre_membres_comite">
+                        </div>
+                    </div>
+                    <div class="subsection-heading">
+                        <h3>Contributions et finances</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="paiement_eau">Paiement de l'eau ?</label>
+                            <select id="paiement_eau" name="paiement_eau">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contribution_reguliere">Cotisation régulière ?</label>
+                            <select id="contribution_reguliere" name="contribution_reguliere">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="periode_contribution">Périodicité de cotisation</label>
+                            <input type="text" id="periode_contribution" name="periode_contribution">
+                        </div>
+                        <div class="form-group">
+                            <label for="montant_contribution">Montant de cotisation</label>
+                            <input type="number" step="any" id="montant_contribution" name="montant_contribution">
+                        </div>
+                        <div class="form-group">
+                            <label for="reparateur">Réparateur</label>
+                            <input type="text" id="reparateur" name="reparateur">
+                        </div>
+                        <div class="form-group">
+                            <label for="montant_caisse">Montant en caisse</label>
+                            <input type="number" step="any" id="montant_caisse" name="montant_caisse">
+                        </div>
+                    </div>
+                    <div class="subsection-heading">
+                        <h3>Vente de l'eau</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="vente_eau">Vente d'eau ?</label>
+                            <select id="vente_eau" name="vente_eau">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="unite_vente">Unité de vente</label>
+                            <input type="text" id="unite_vente" name="unite_vente">
+                        </div>
+                        <div class="form-group">
+                            <label for="prix_vente">Prix de vente</label>
+                            <input type="number" step="any" id="prix_vente" name="prix_vente">
+                        </div>
+                    </div>
+                </section>
+                <!-- 9. SATISFACTION -->
+                <section class="form-section" data-step="8">
+                    <div class="section-heading">
+                        <span class="section-number">09</span>
+                        <div>
+                            <h2>Satisfaction des utilisateurs</h2>
+                            <p>Appréciation du service par les utilisateurs du forage.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="utilisateurs_satisfaits">Utilisateurs satisfaits ?</label>
+                            <select id="utilisateurs_satisfaits" name="utilisateurs_satisfaits">
+                                <option value="">Choisir</option>
+                                <option value="true">Oui</option>
+                                <option value="false">Non</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="motif_insatisfaction">Motif d'insatisfaction</label>
+                            <textarea id="motif_insatisfaction" name="motif_insatisfaction" rows="4"></textarea>
+                        </div>
+                    </div>
+                </section>
+<!-- NAVIGATION ET ENREGISTREMENT -->
+<div class="form-navigation">
+
+    <button type="button"
+            id="btnPrecedent"
+            class="btn-navigation btn-precedent">
+        ← Précédent
+    </button>
+
+    <button type="button"
+            id="btnSuivant"
+            class="btn-navigation btn-suivant">
+        Suivant →
+    </button>
+
+</div>
+
+<div class="form-actions">
+    <button type="button" id="btnBrouillon">
+        Enregistrer comme brouillon
+    </button>
+
+    <button type="submit" id="btnSoumettre">
+        Soumettre la fiche
+    </button>
+</div>
+
+<p id="messageFormulaire" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+</main>
+</div>
+<script type="module" src="forage.js"></script>
+</body>
+</html>
